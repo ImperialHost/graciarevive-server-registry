@@ -1,0 +1,19 @@
+services:
+  server-registry:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: graciarevive/server-registry:1.0.0
+    container_name: gracia-server-registry
+    stdin_open: true
+    tty: true
+    command: ["--lang=en"]
+    environment:
+      GRACIA_DB_MODE: "ipv4"
+      GRACIA_DB_URL: "jdbc:mariadb://host.docker.internal:3306/auth?sslMode=TRUST"
+      GRACIA_DB_USER: "root"
+      GRACIA_DB_PASSWORD: ""
+      LANG: "ro_RO.UTF-8"
+    volumes:
+      - ./hexid:/app/hexid
+      - ./logs:/app/logs

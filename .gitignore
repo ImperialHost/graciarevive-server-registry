@@ -1,0 +1,31 @@
+# Maven build output
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+
+# Eclipse IDE
+.project
+.classpath
+.settings/
+bin/
+
+# IntelliJ IDEA / VS Code
+.idea/
+*.iml
+.vscode/
+
+# Secrets, runtime files & logs
+.env
+*.env
+!.env.example
+hexid/
+hexid.properties
+logs/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

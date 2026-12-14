@@ -1,0 +1,12 @@
+target/
+.git/
+.gitignore
+.settings/
+.project
+.classpath
+.env
+*.env
+hexid/
+hexid.properties
+logs/
+*.log
