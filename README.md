@@ -1,14 +1,17 @@
+<div align="center">
+  <img src="assets/images/banner.png" alt="GraciaRevive Server Registry Banner" width="350" />
+  
 # GraciaRevive Server Registry
-
-![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![Maven](https://img.shields.io/badge/Maven-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)
-![MariaDB](https://img.shields.io/badge/MariaDB-003545?style=for-the-badge&logo=mariadb&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 
 **GraciaRevive Server Registry** is a Java 21 command-line utility for registering game servers and managing their secure `HexId` identities.
 
 It can initialize and migrate the database, generate cryptographically secure 256-bit identities, and store them as owner-protected `hexid.properties` files.
+
+## CLI Preview
+
+<div align="center">
+  <img src="assets/images/cli-preview.png.png" alt="GraciaRevive Server Registry Main Menu" width="760" />
+</div>
 
 ## Table of Contents
 
@@ -22,6 +25,7 @@ It can initialize and migrate the database, generate cryptographically secure 25
 - [Database Schema](#database-schema)
 - [Troubleshooting](#troubleshooting)
 - [Project Structure](#project-structure)
+- [Project Architecture](#project-architecture)
 
 ## Features
 
@@ -360,3 +364,10 @@ docker-compose.yml      Docker Compose runtime configuration
 pom.xml                 Maven build and dependencies
 ```
 
+## Project Architecture
+
+The application follows a clean, layered architecture with strict separation between CLI presentation, configuration loading, database persistence, and cryptographic identity generation:
+
+<div align="center">
+  <img src="assets/images/architecture.png" alt="GraciaRevive Server Registry Architecture" width="850" />
+</div>
