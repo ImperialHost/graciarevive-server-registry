@@ -13,6 +13,7 @@ It can initialize and migrate the database, generate cryptographically secure 25
 ## Table of Contents
 
 - [Features](#features)
+- [Architecture](#architecture)
 - [Requirements](#requirements)
 - [Quick Start with Docker](#quick-start-with-docker)
 - [Native Build and Run](#native-build-and-run)
@@ -35,6 +36,74 @@ It can initialize and migrate the database, generate cryptographically secure 25
 - **Automatic locale detection** with nine built-in languages.
 - **Docker support** using a multi-stage BellSoft Liberica JDK/JRE 21 image and a non-root runtime user.
 - **Deployment archive** containing the executable JAR, configuration, schema, and launch scripts.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    User([Operator])
+
+    subgraph CLI["CLI AND STARTUP"]
+        Bootstrap[Application bootstrap<br/>RegistryBootstrap.java]
+        App[Interactive CLI<br/>RegistryCli.java]
+        Bootstrap --> App
+    end
+
+    subgraph Local["LOCAL RESOURCES"]
+        Messages[(Localized messages<br/>messages_*.properties)]
+        BaseFiles[(Base paths<br/>config / hexid / logs)]
+        Config[(Registry configuration<br/>database.properties)]
+        Env[(Environment variables<br/>GRACIA_DB_*)]
+        Schema[(Database schema<br/>game_servers.sql)]
+    end
+
+    subgraph Persistent["DATABASE PERSISTENCE"]
+        Dialect[Database dialect detector<br/>SqlDialectDetector.java]
+        Connection[JDBC connection provider<br/>DatabaseConnectionProvider.java]
+        Migration[Schema initialization<br/>DatabaseSchemaInitializer.java]
+        Repository[JDBC server repository<br/>JdbcGameServerRepository.java]
+        DB[(MariaDB or MySQL)]
+
+        Dialect --> Connection
+        Connection --> Migration
+        Migration --> Repository
+        Repository --> DB
+        Repository -. "applies schema" .-> Migration
+    end
+
+    subgraph Security["SERVER IDENTITY LIFECYCLE"]
+        Generator[Secure identity generator<br/>SecureServerIdentityGenerator.java]
+        Service[Server lifecycle service<br/>GameServerService.java]
+        Hex[(HexId<br/>32 secure random bytes)]
+        Writer[Protected file writer<br/>FileSystemHexIdWriter.java]
+        Properties[(hexid.properties)]
+
+        Generator --> Hex
+        Hex --> Service
+        Service --> Writer
+        Writer --> Properties
+    end
+
+    User -->|starts application| Bootstrap
+    Bootstrap -->|loads configuration| Env
+    Bootstrap -->|loads configuration| Config
+    Bootstrap -->|resolves paths| BaseFiles
+    Bootstrap -->|selects language| Messages
+    Bootstrap -->|detects database| Dialect
+
+    App -->|register, list, rotate| Service
+    App -->|read and update servers| Repository
+
+    Config -->|database settings| Connection
+    Env -->|environment override| Config
+    BaseFiles -->|contains schema| Schema
+    Schema -->|initializes database| Migration
+
+    Generator -->|generates identity| Repository
+    Repository -->|server identity| Service
+    Writer -->|atomic owner-only write| Properties
+    Properties -. "ServerID + HexID" .-> BaseFiles
+```
 
 ## Requirements
 
